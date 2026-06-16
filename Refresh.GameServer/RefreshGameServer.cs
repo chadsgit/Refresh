@@ -233,9 +233,26 @@ public class RefreshGameServer : RefreshServer
     public void ImportImages()
     {
         using GameDatabaseContext context = this.GetContext();
-        
+
         ImageImporter importer = new();
         importer.ImportFromDataStore(context, this._dataStore);
+    }
+
+    public (bool Success, string Message) ImportArchiveLevel(int slotId)
+    {
+        using GameDatabaseContext context = this.GetContext();
+
+        ArchiveDryDatabase archiveDb = new();
+        ArchiveSlotRow? slot = archiveDb.GetSlotById(this._configStore.DryArchive.DatabasePath, slotId);
+        if (slot == null)
+            return (false, $"no slot with id {slotId} in the archive database");
+
+        GameUser? publisher = context.GetUserByUsername("dry-archive");
+        if (publisher == null)
+            return (false, "dry-archive user not found — create it first: Refresh.GameServer --new-user -u dry-archive -e dry-archive@localhost");
+
+        IDataStore dryDataStore = new DryDataStore(this._configStore.DryArchive);
+        return ArchiveLevelImporter.ImportLevel(context, dryDataStore, slot, publisher);
     }
 
     public void FlagModdedLevels()

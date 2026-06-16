@@ -103,6 +103,9 @@ internal class CommandLineManager
         
         [Option("ask-for-verification", HelpText = "Sends a verification code to confirm a user's identity over an untrusted channel. Username or Email options are required if this is set.")]
         public bool AskUserForVerification { get; set; }
+
+        [Option("import-archive-level", HelpText = "Imports a single level from the configured Dry archive database by its slot ID.")]
+        public int? ImportArchiveLevelId { get; set; }
     }
 
     internal void StartWithArgs(string[] args)
@@ -318,6 +321,14 @@ internal class CommandLineManager
             Console.WriteLine($"\tCode: {code}");
             Console.WriteLine();
             Console.WriteLine("If the user does not reply to you with *exactly* this code, assume the worst.");
+        }
+        else if (options.ImportArchiveLevelId != null)
+        {
+            (bool success, string message) = this._server.ImportArchiveLevel(options.ImportArchiveLevelId.Value);
+            if (!success)
+                Fail(message);
+            else
+                Console.WriteLine(message);
         }
     }
 }
