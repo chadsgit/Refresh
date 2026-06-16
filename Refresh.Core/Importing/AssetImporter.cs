@@ -136,7 +136,7 @@ public class AssetImporter : Importer
     }
 
     // See toolkit's source code for this: https://github.com/ennuo/toolkit/blob/15342e1afca2d5ac1de49e207922099e7aacef86/lib/cwlib/src/main/java/cwlib/types/SerializedResource.java#L113
-    private List<string> ParseAssetDependencies(byte[] data)
+    internal List<string> ParseAssetDependencies(byte[] data)
     {
         MemoryStream ms = new(data);
         BEBinaryReader reader = new(ms);
