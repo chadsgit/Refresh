@@ -79,10 +79,6 @@ public partial class GameDatabaseContext // Levels
         return level;
     }
 
-    public GameLevel? GetLevelByRootResource(string rootResource) => this.GameLevelsIncluded.FirstOrDefault(l => l.RootResource == rootResource);
-
-    public bool LevelExistsWithRootResource(string rootResource) => this.GetLevelByRootResource(rootResource) != null;
-
     public GameLevel GetStoryLevelById(int id)
     {
         GameLevel? level = this.GameLevelsIncluded
@@ -570,7 +566,9 @@ public partial class GameDatabaseContext // Levels
 
     public GameLevel? GetLevelByRootResource(string rootResource) => this.GameLevelsIncluded
         .FirstOrDefault(level => level.RootResource == rootResource);
-    
+
+    public bool LevelExistsWithRootResource(string rootResource) => this.GetLevelByRootResource(rootResource) != null;
+
     [Pure]
     public GameLevel? GetLevelById(int id) => this.GameLevelsIncluded
         .FirstOrDefault(l => l.LevelId == id);
